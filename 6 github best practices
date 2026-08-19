@@ -1,0 +1,108 @@
+# Git Rebase #
+When working with a Git repository, there will be a time when we need to combine changes from a working branch into another one. This can be accomplished with the use of the commands merge or rebase.
+**Rebase** = moving the base of a branch onto a different position
+- Think of it like a redo — “I meant to start here.”
+To rebase branch with main:
+$ git rebase main
+$
+
+## Before rebase ##
+                                    quick_fix
+                                        _ 
+                                      /   \
+                            /------- |     | -------\   quick_fix merged to origin/master 
+   _              _        /          \ _ /          \       _              (main)
+ /   \          /   \     /                           \    /   \
+|     | ------ |     | ---------------------------------- |     |
+ \ _ /          \ _ /     \                                \ _ /
+  MAIN                     \
+                            \           _                    _
+                             \        /   \                /   \
+                              \----- |     | ------------ |     |  new_feature
+                                      \ _ /                \ _ /
+                                        A                    B
+- Consider that a team just completed a production release
+- While working on a completely new feature branch called new_feature, a co-worker finds a bug in the production release (main branch).
+- In order to fix this, a team member creates a quick_fix branch, squashes the bug, and merges their code in to the main branch
+- At this point, the main branch and the new_feature branch have diverged and they each have a different commit history.
+
+## After rebase ##
+                                    quick_fix
+                                        _ 
+                                      /   \
+                            /------- |     | -------\            quick_fix merged to origin/master 
+   _              _        /          \ _ /          \       _   (main)
+ /   \          /   \     /                           \    /   \
+|     | ------ |     | ---------------------------------- |     |-----               
+ \ _ /          \ _ /                                      \ _ /       \             _               _
+  MAIN                                                                  \          /   \           /   \
+                                                                         \------- |     | ------- |     | new_feature
+                                                                                   \ _ /           \ _ /
+                                                                                     A               B
+- If we want to bring the updated changes from main into new_feature, with rebase we can keep the Git commit history clean and easy to follow
+- By “rebasing” the new_feature branch onto the main one, we move all the changes made from new_feature to the front of main and incorporate the new commits by rewriting its history
+
+
+Although git rebase is an extremely useful tool to keep a Git repository clean and easy to follow, it doesn’t mean that one should always stick to that command when integrating code changes.
+- Git rebase: Reapplies commits on top of another base branch.
+- Git merge: joins two or more development histories together (creating a new merge commit).
+In other words, merge preserves history as it happened, whereas rebase rewrites it.
+
+
+# .gitignore #
+**.gitignore**: a plain text file that tells Git to intentionally ignore changes in certain files. This also ensures that no other contributor in the repository accidentally commits those files
+
+Using a .gitignore file results in cleaner staging areas and prevent files containing sensitive information from being committed. Some of the files or folders we should ignore include:
+- Configuration files with API or secret keys such as .env
+- Compiled binary files or production directories such as build or dist
+- Log files
+- Dependencies downloaded from a package manager such as node_modules
+- System files such as thumbs.db on Windows or .DS_Store on macOS
+
+EXAMPLE:
+For example, if we add these lines to our .gitignore file:
+
+<!-- 
+# Windows OS file
+thumbs.db
+
+# macOS OS file
+.DS_Store 
+-->
+
+Git will ignore the special operating system files for Windows and macOS. These files will never be committed for this particular repository regardless of their location in this project. Note that in the file, blank lines are ignored and lines starting with # are treated as comments.
+
+.gitignore is usually placed in the root directory of the repository. The filenames inside a .gitignore file can be written relative to the location of the .gitignore file. For example, we could add the line **src/main.js** to ignore the file main.js under the src/ directory.
+
+Sometimes we want to ignore entire directories or specify certain files in a directory. We can do this by simply adding its name to .gitignore: **node_modules/**
+- NOTE: This will ignore the node_modules directory, and all subdirectories and files inside them. The forward slash / specifies that we are ignoring the directory only. It will NOT ignore files names logs.
+
+
+## .gitignore patterns ##
+1. Wildcard * to match 0 or more characters except for /. 
+Examples:
+- Adding *.html* to .gitignore would ignore all files ending with the .html extension. 
+- example* would match any file starting with example such as example.txt or exampleHtmlFile.html.
+2. Negation ! as a prefix to negate any file that would otherwise be ignored
+Example:
+    index*
+    !public/index.css
+will ignore all files starting with index except for src/index.css. But, we cannot negate a file inside an ignored directory.
+3. Square brackets [] can be used to match a single character from a set of characters or a range of characters
+- NOTE: the range can be alphabetical: [a-z] or [A-Z], numeric [0-9], or a set of characters. If we added index.[a-i]* with both the square bracket and wildcard to .gitignore, we would ignore index.css and index.html but not index.js, since “j” is outside of the [a-i] range.
+Double asterisk ** is used to match 0 or more directories. If we had a temp folder inside all of the folders in the root directory and we only wanted to match files with the .log extension, we could use the pattern **/temp/*.log.
+
+EXAMPLE:
+Complete the pattern for a .gitignore file below to match and ignore ALL files with the log extension inside the directories v1, v2, and v3? Be sure to match log files in all of their subdirectories as well. These folders are located in the src directory.
+- Answer: src/v[1-3]/**/*.log
+
+
+
+
+
+
+
+
+
+
+

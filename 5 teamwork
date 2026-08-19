@@ -1,0 +1,262 @@
+## How to get a clone (replica) of the remote repo ##
+You need to clone it with: **git clone remote_location clone_name**
+where 
+- remote_location: tells Git where to go to find the remote repo (web address, filepath), e.g. filepath: /Users/teachers/Documents/some-remote
+- clone_name: the name you give to the directory in which Git will clone the repository
+
+EXAMPLE:
+$ git clone science-quizzes my-quizzes
+Cloning into 'my-quizzes'...
+done.
+$
+
+Git informs us that it’s copying everything from science-quizzes into the my-quizzes directory.
+- NOTE: my-quizzes is your local copy of the science-quizzes Git project. If you commit changes to the project here, Sally will not know about them.
+
+
+## How to see a list of remote repos ##
+One thing that Git does behind the scenes when you clone a repo is give the remote address the name origin, so that you can refer to it more conveniently. In this case, Sally’s remote is origin.
+You can see a list of a Git project’s remotes with: **git remote -v**
+
+EXAMPLE:
+1. Open a file of your choice in the code editor.
+- we opened physics.txt
+2. Change directories into the my-quizzes directory
+3. Enter git remote -v to list the remotes.
+- NOTICE:
+- Git lists the name of the remote, origin, as well as its location.
+- Git automatically names this remote origin, because it refers to the remote repository of origin. However, it is possible to safely change its name.
+- The remote is listed twice: once for (fetch) and once for (push)
+
+$ cd my-quizzes
+$ git remote -v
+origin  /home/ccuser/workspace/curriculum/science-quizzes (fetch)
+origin  /home/ccuser/workspace/curriculum/science-quizzes (push)
+
+
+## How to get the most recent changes from the remote to your local repo ##
+An easy way to see if changes have been made to the remote and bring the changes down to your local copy is with: **git fetch**
+- This command will not merge changes from the remote into your local repository. RATHER, it brings those changes onto what’s called a remote branch
+
+EXAMPLE:
+$ cd my-quizzes
+$ git fetch
+remote: Counting objects: 5, done.
+remote: Compressing objects: 100% (5/5), done.
+remote: Total 5 (delta 1), reused 0 (delta 0)
+Unpacking objects: 100% (5/5), done.
+From /home/ccuser/workspace/curriculum-a/science-quizzes
+ * [new branch]      master     -> origin/master
+
+
+## How to merge fetches from the remote to local origin/master ##
+Even though Sally’s new commits have been fetched to your local copy of the Git project, those commits are on the origin/master branch. Your local master branch has not been updated yet, so you can’t view or make changes to any of the work she has added.
+We can use the git merge command to integrate origin/master into your local master branch with: 
+**git merge origin/master**
+
+EXAMPLE:
+1. Go into the my-quizzes directory
+2. Check your commit history. The commit message of the HEAD commit is: Add first question to Physics quiz. From the terminal, merge with origin/master, where Sally’s most recent commits are.
+- NOTICE:
+Updating a2ba090..bc87a1a
+Fast-forward
+ biology.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ - Git has performed a “fast-forward” merge, bringing your local master branch up to speed with Sally’s most recent commit on the remote.
+3. Print the commit history. In the output, notice that the HEAD commit has changed. The commit message now reads: Add heading and comment to biology quiz 
+
+$ cd my-quizzes
+$ git merge origin/master
+$ git log
+commit 3a294546f4a55f02bf37233ef8988d8b9dd7ce59
+Author: danasselin <johndoe@example.com>
+Date:   Tue Nov 3 12:33:23 2015 -0500
+
+    Add heading and comment to biology quiz
+
+commit 6aa7704a31d05541141fbb529abf946bd2fd416b
+Author: danasselin <johndoe@example.com>
+Date:   Thu Oct 29 17:04:04 2015 -0400
+
+    Add biology quiz
+
+commit 2fd7d9b248e0b4a3b531b9af3bb61916d42ad45f
+Author: danasselin <johndoe@example.com>
+Date:   Thu Oct 29 15:42:55 2015 -0400
+
+    Add first question to physics quiz
+
+commit 2c4e484e0f5bda111a164e6580f4a4a603cea48f
+Author: danasselin <johndoe@example.com>
+$
+
+
+## Git workflow ##
+After you merge origin/master into your local master branch, you’re ready to contribute some work of your own. The workflow for Git collaborations typically follows this order:
+1. Fetch and merge changes from the remote
+2. Create a branch to work on a new project feature
+3. Develop the feature on your branch and commit your work
+4. Fetch and merge from the remote again (in case new commits were made while you were working)
+5. Push your branch up to the remote for review
+Steps 1 and 4 are a safeguard against merge conflicts, which occur when two branches contain file changes that cannot be merged with the git merge command. 
+Step 5 involves git push, a command you will learn in the next exercise.
+
+EXAMPLE:
+1. Change directories into the my-quizzes directory.
+2. Create a branch to develop questions for the biology quiz. Name the branch bio-questions.
+3. Switch to your new branch
+4. On your branch, open the file biology.txt under the my-quizzes folder in the code editor and add a biology question
+<!-- What is an animal that hunts and eats other animals called?
+a) herbivore
+b) prey 
+c) ecosystem 
+d) predator -->
+5. Add biology.txt to the staging area.
+6. Commit the work to the repository with a commit message.
+
+$ cd my-quizzes
+$ git branch bio-questions
+$ git checkout bio-questions
+Switched to branch 'bio-questions'
+$ git add biology.txt
+$ git commit -m "added MC question to bio test"
+[bio-questions a8c0e15] added MC question to bio test
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+$
+
+
+## How to share the work on your local repo ##
+The command **git push origin <your_branch_name>** will push your branch up to the remote, origin. From there, anyone can review your branch and merge your work into the master branch, making it part of the definitive project version.
+
+EXAMPLE:
+1. Change directories into the my-quizzes directory.
+2. Push your branch up to the remote.
+- NOTICE:
+<!-- To /home/ccuser/workspace/curriculum-a/science-quizzes
+ * [new branch]      bio-questions -> bio-questions -->
+- Git informs us that the branch bio-questions was pushed up to the remote. Sally can now review your new work and can merge it into the remote’s master branch
+
+$ cd my-quizzes
+$ git push origin bio-questions
+Counting objects: 3, done.
+Delta compression using up to 16 threads.
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 373 bytes | 0 bytes/s, done.
+Total 3 (delta 1), reused 0 (delta 0)
+To /home/ccuser/workspace/curriculum-a/science-quizzes
+ * [new branch]      bio-questions -> bio-questions
+
+
+## REVIEW ##
+- A remote = a Git repository that lives outside your Git project folder. Remotes can live on the web, on a shared network or even in a separate folder on your local computer.
+- git clone: Creates a local copy of a remote.
+- git remote -v: Lists a Git project’s remotes.
+- git fetch: Fetches work from the remote into the local copy.
+- git merge origin/master: Merges origin/master into your local branch
+- git push origin branch_name: Pushes a local branch to the origin remote.
+
+
+# PROJECT: JS Homework #
+1. There is a remote called maryrose-hw which contains your student’s JavaScript homework. Clone the remote, giving it a name of your choice.
+    $ git clone maryrose-hw my-hw
+    Cloning into 'my-hw'...
+    done.
+    $
+2. Use the terminal command cd to go into your cloned repository.
+    $ cd my-hw
+    $
+3. Use the file navigator to open homework.js in the code editor.
+- NOTE: be sure to open homework.js in your clone, not in the remote. 
+4. From the terminal, create a new branch with Git. Your branch will be commenting on Mary Rose’s JavaScript homework, so name the branch appropriately. Then, switch over to your new branch.
+    $ git branch hw-comments
+    $ git checkout hw-comments
+Switched to branch 'hw-comments'
+5. Make whatever comments you’d like to Mary Rose’s JavaScript homework. Then click Save.
+6. Add your changes to the Git staging area
+    $ git add homework.js
+    $
+7. Now, make a commit.
+    $ git commit -m "added comments to MR's hw"
+    [hw-comments 09d3b02] added comments to MR's hw
+    1 file changed, 4 insertions(+)
+8. Push your branch up to the remote.
+    $ git push origin hw-comments
+    Counting objects: 3, done.
+    Delta compression using up to 16 threads.
+    Compressing objects: 100% (2/2), done.
+    Writing objects: 100% (3/3), 335 bytes | 0 bytes/s, done.
+    Total 3 (delta 1), reused 0 (delta 0)
+    To /home/ccuser/workspace/js-homework/maryrose-hw
+    * [new branch]      hw-comments -> hw-comments
+9. Use cd ../maryrose-hw to change directories back to the remote. Use your Git knowledge to see the branch you just pushed.
+    $ cd ../maryrose-hw
+    $ git log
+    commit f6f5b1a0298d9ac0c257ebea665e56a7effc1557
+    Author: danasselin <johndoe@example.com>
+    Date:   Thu Nov 19 16:30:26 2015 -0500
+
+        Finish my homework
+
+    commit 04107e57402323d48bbd2e1692a3ba04940dd89e
+    Author: danasselin <johndoe@example.com>
+    Date:   Thu Nov 19 16:23:15 2015 -0500
+
+        Write if/else statement
+
+    commit d8570f2181b57e94cacc8021dbc0a917897f2efe
+    Author: danasselin <johndoe@example.com>
+    Date:   Thu Nov 19 16:18:08 2015 -0500
+
+        add homework.js
+Done!
+
+
+# PROJECT: Recipe book #
+1. Go into the veggie-favorites remote by using the cd command
+    $ cd veggie-favorites
+2. Once inside veggie-favorites make a change to chili.txt and/or squash-lasagna.txt in the code editor. Click Save, add your changes to the Git staging area, and then make a commit.
+    $ git add squash-lasagna.txt
+    $ git commit -m "changed ingredient measurements"[master 143dfeb] changed ingredient measurements
+     1 file changed, 2 insertions(+), 2 deletions(-)
+3. Go into your clone
+    $ cd ../veggie-clone
+4. Fetch all new work from the remote.
+    $ git fetch
+    remote: Counting objects: 12, done.
+    remote: Compressing objects: 100% (12/12), done.
+    remote: Total 12 (delta 7), reused 0 (delta 0)
+    Unpacking objects: 100% (12/12), done.
+    From /home/ccuser/workspace/recipe-book-a/veggie-favorites
+     * [new branch]      master     -> origin/master
+5. Merge origin/master into your local master branch.  
+    $ git merge origin/master
+    Updating 4681ee4..143dfeb
+    Fast-forward
+     chili.txt          | 14 +++++++-------
+     margherita.txt     | 11 +++++++----
+     squash-lasagna.txt |  7 ++++---
+     3 files changed, 18 insertions(+), 14 deletions(-)       
+6. Create a new branch, then switch over to it to work on new-recipe.txt. The recipe can be whatever dish you’d like. Click Save.
+    $ git branch stew
+7. Add your file changes to the staging area and make a commit.
+    $ git add new-recipe.txt
+    $ git commit -m "added stew recipe"
+    [master a6048a5] added stew recipe
+     1 file changed, 9 insertions(+)
+8. Fetch one more time just for good measure (there won’t be a change).
+    $ git fetch
+9. Push your branch up to the remote.
+    $ git push origin stew        
+10. Navigate back to the remote. Confirm the presence of your new Git branch there.
+    $ cd ../veggie-favorites
+    $ git branch
+    * master
+    stew
+    $
+
+
+
+
+
+
+

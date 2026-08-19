@@ -1,0 +1,76 @@
+Markdown provides a lightweight syntax to style any text document so that it can be converted to HTML for viewing and publishing.
+Markdown’s syntax can be converted to a small subset of HTML tags to do things like format text, add links, display images, and more. You can even incorporate HTML elements inside a Markdown document. To render Markdown in HTML, though, you would need a tool called a Markdown parser.
+Compared to HTML, writing text in Markdown is much faster because the syntax is simpler.
+Imagine that we are writing down some important text on a sheet of paper. If we wanted to emphasize the text we might underline it, twice even! Similarly, in Markdown, we could write:
+
+Title of My Document
+====================
+
+Notice that we have plain text that has a row of equal signs (=) to produce a first-level header, also known as <h1>. On a webpage, the heading will display as such (a title)
+* The amount of =s don’t matter so long as there’s at least one and it goes under the text.
+
+Here’s another example of valid syntax for a <h1> heading:
+# Title of My Document
+
+
+For text that’s important, but not as important as a first-level heading, we might just underline it once. In code, we could use a row of hyphens (-), like so:
+
+Sub-Title of My Document
+------------------------
+
+to produce a second-level header, also known as <h2>
+
+
+The following Markdown document has:
+1. styled a heading underlined with equal signs (=),
+2. emphasized week in bold with double asterisks (**),
+3. bulleted a list by prefacing each item with a number and a period,
+4. and marked several lines as separate quotes with an angle bracket (>) per quote.
+
+My Todo List
+============
+
+At the end of this **week**, I plan to:
+
+1. Learn Markdown
+2. Write Markdown
+3. Share a Markdown note
+
+My favorite quote is:
+> If you didn't get it the first time
+> Do not despair
+> Try and try again
+> ~ Anonymous
+
+## When to use Markdown ##
+- The only editor available to you supports just plain text.
+- Time is of the essence and you can’t afford to learn how to use an unfamiliar rich-text editor.
+- You need to quickly outline your ideas in a structured but presentable manner.
+- You want your document to be portable so that it can convert to HTML, PDF, EPUB, and/or MOBI.
+## When to use Markdown ##
+
+Markdown isn’t meant to take over the format of a file. Any file extension that you would normally use to name your text document such as .txt or .text is appropriate. However, organizations such as GitHub have a preference to expect Markdown documents to appear with an .md or .markdown extension.
+
+<!-- ## Markdown tutorial ## -->
+# This is a H1 heading
+## This is a H2 heading
+### This is a H3 heading
+#### This is a H4 heading
+##### This is a H5 heading
+###### This is a H6 heading
+--------------------------------
+There are three different symbols you can use to mark a line item as a bullet: asterisk (*), plus sign (+), or hyphen (-).
+For best practice, it is recommended to use the same marker throughout your list instead of mixing them like above.
+
+
+## Markdown cheatsheet ##
+https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,195 @@
+## from terminal app ##
+<!-- STEP 1 -->
+a. mkdir git_practice to make a new directory to practice.
+b. cd git_practice to make the new directory your working directory.
+c. git init to turn the current, empty directory into a fresh Git repository.
+d. echo "Hello Git and GitHub" >> README.txt to create a new README file (more on this later) with some sample text.
+e. git add README.txt to add the new file to the Git staging area.
+f. git commit -m "First commit" to make your first commit with the new README file.
+
+<!-- STEP 2 -->
+We’ll create a repository on GitHub and then link it to a local repository on your computer. This allows you to backup your work constantly and safely.
+a. In your Command Line Interface, make sure your current working directory is your new Git repository. Navigate there if not.
+b. Check the status of which files and folders are new or have been edited. There should be no files modified. ($ git status)
+c. On GitHub, create a new repository by clicking the New repository button on the home page.
+d. On the new repository page, give your repository a name. It’s not necessary, but it would be convenient to name it the same as the directory, git_practice. After naming the repository, click Create repository.
+e. After creating a repository, GitHub displays the repository page. At the top of the page, make sure “HTTPS” is selected.
+f. The repository is empty, so it’s time to connect it to your existing work. Copy the Git commands on the GitHub page, under the title “…or push an existing repository from the command line”, and paste them into your Command Line Interface. Running these commands will add a remote repository, and then push your local repository to the remote repository. When asked for a username and password, type in your GitHub username as the username and paste your personal access token as the password, pressing Enter (or return) after each.
+g. Once your Command Line Interface reports that the push is complete, refresh the page on GitHub. You should now see the text you wrote earlier in the README file
+
+
+## from terminal (VSCode) ##
+1. make the new repository in GitHub
+2. follow steps of "... or create a new repository on the command line":
+(base) alexisfong@MacBook-Air git + github % echo "# new project" >> README.md
+(base) alexisfong@MacBook-Air git + github % git init
+Initialized empty Git repository in /Users/alexisfong/Documents/Codecademy/git + github/.git/
+(base) alexisfong@MacBook-Air git + github % git add README.md
+(base) alexisfong@MacBook-Air git + github % git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .DS_Store
+        0 hello git.md
+        1 important git operations.md
+        2 intro to github
+        PAT
+
+(base) alexisfong@MacBook-Air git + github % git commit -m "first commit"
+[main (root-commit) b2ca0b4] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+(base) alexisfong@MacBook-Air git + github % git remote add origin https://github.com/afong7/new_project.git
+(base) alexisfong@MacBook-Air git + github % git remote -v
+origin  https://github.com/afong7/new_project.git (fetch)
+origin  https://github.com/afong7/new_project.git (push)
+<!-- (base) alexisfong@MacBook-Air git + github % git push -u origin master
+error: src refspec master does not match any
+error: failed to push some refs to 'https://github.com/afong7/new_project.git'
+(base) alexisfong@MacBook-Air git + github % git push -u origin 
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'. -->
+
+(base) alexisfong@MacBook-Air git + github % git push --set-upstream origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 225 bytes | 225.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/afong7/new_project.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+
+## HOW TO PUSH CODE TO GITHUB ##
+Let's say we have an existing folder of files or a project we want to push to github.
+1. Create new repo in github
+
+2. In terminal, set local project as current working directory
+(base) alexisfong@MacBook-Air git_practice % cd /Users/alexisfong
+(base) alexisfong@MacBook-Air ~ % cd /Users/alexisfong/Documents/Codecademy
+(base) alexisfong@MacBook-Air Codecademy % ls
+cybersecurity	git + github	my project	python		SQL
+(base) alexisfong@MacBook-Air Codecademy % cd /Users/alexisfong/Documents/Codecademy/python
+(base) alexisfong@MacBook-Air python % ls
+INTERMEDIATE	INTRO
+(base) alexisfong@MacBook-Air python % cd /Users/alexisfong/Documents/Codecademy/python/INTRO
+
+3. Do ls to go inside the folder to access the files
+(base) alexisfong@MacBook-Air INTRO % ls
+0 if_statements.py			code_challenges.py
+1 lists.py				coded-correspondence.zip
+2 loops.py				datetime format codes.pdf
+3 functions.py				files cheatsheet.pdf
+4 strings.py				intro to python 3 certificate.pdf
+5 modules.py				library.py
+6 dictionaries.py			lists cheatsheet.pdf
+7 files.py				practice.py
+8 classes.py				strings cheatsheet.pdf
+basics cheatsheet.pdf
+
+4. Initialize the local directory as a Git repo
+(base) alexisfong@MacBook-Air INTRO % git init
+Initialized empty Git repository in /Users/alexisfong/Documents/Codecademy/python/INTRO/.git/
+
+5. Add files in your new local repo. Your files will now be stages for their first commit. You can also do git status to check if all the files are staged
+(base) alexisfong@MacBook-Air INTRO % git add .
+(base) alexisfong@MacBook-Air INTRO % git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   0 if_statements.py
+	new file:   1 lists.py
+	new file:   2 loops.py
+	new file:   3 functions.py
+	new file:   4 strings.py
+	new file:   5 modules.py
+	new file:   6 dictionaries.py
+	new file:   7 files.py
+	new file:   8 classes.py
+	new file:   basics cheatsheet.pdf
+	new file:   code_challenges.py
+	new file:   coded-correspondence.zip
+	new file:   datetime format codes.pdf
+	new file:   files cheatsheet.pdf
+	new file:   intro to python 3 certificate.pdf
+	new file:   library.py
+	new file:   lists cheatsheet.pdf
+	new file:   practice.py
+	new file:   strings cheatsheet.pdf
+
+6. Commit the staged files.
+(base) alexisfong@MacBook-Air INTRO % git commit -m "first commit"
+[main (root-commit) 8d79c5c] first commit
+ 19 files changed, 3737 insertions(+)
+ create mode 100644 0 if_statements.py
+ create mode 100644 1 lists.py
+ create mode 100644 2 loops.py
+ create mode 100644 3 functions.py
+ create mode 100644 4 strings.py
+ create mode 100644 5 modules.py
+ create mode 100644 6 dictionaries.py
+ create mode 100644 7 files.py
+ create mode 100644 8 classes.py
+ create mode 100644 basics cheatsheet.pdf
+ create mode 100644 code_challenges.py
+ create mode 100644 coded-correspondence.zip
+ create mode 100644 datetime format codes.pdf
+ create mode 100644 files cheatsheet.pdf
+ create mode 100644 intro to python 3 certificate.pdf
+ create mode 100644 library.py
+ create mode 100644 lists cheatsheet.pdf
+ create mode 100644 practice.py
+ create mode 100644 strings cheatsheet.pdf
+
+7. We need to specify the remote repo url. Go back to github and copy/paste it into the command
+(base) alexisfong@MacBook-Air INTRO % git remote add origin https://github.com/afong7/notes.git
+* CAN ALSO copy/paste everything in the "... or push an existing repository from the command line" section:
+(base) alexisfong@MacBook-Air INTRO % git remote add origin https://github.com/afong7/notes.git
+(base) alexisfong@MacBook-Air INTRO % git branch -M main     
+(base) alexisfong@MacBook-Air INTRO % git push -u origin main
+
+8. Enter username and PAT (if required) + refresh github page to see the commit
+
+
+## GITHUB FLOW ##
+<!-- 1. Managing branches -->
+Branch: a divergence from the main project
+- When you branch out, git is essentially making a new state of your current code, upon which you can work, without affecting the important main state of the code. One can create as many branches as they wish and even create branches off of other branches.
+- By using separate branches, the main project remains intact and unaffected before the changes are reviewed and merged into the project.
+
+<!-- 2. Adding and committing -->
+You clone a branch the entire app repository from GitHub, create a new branch from the main branch for your feature, and begin coding a new file in your local Git environment.
+After testing your code and ensuring that everything is running correctly, it’s time to commit the changes and push them to the remote repository!
+
+<!-- 3. Open a pull request -->
+After committing, your work is ready to be reviewed before it’s integrated into the official project
+Start by opening a pull request:
+- Requests are used to recommend merging code from one branch into a different branch
+- Pull requests on GitHub allow collaborators to review and give feedback on proposed code changes before they are merged into the main branch, you can merge the changes into the official project on the main branch.
+
+<!-- 4. Reviewing and merging pull request -->
+Once you’ve created a pull request, other members in your team can review it up on GitHub.
+Once all the feedback is added, collaborators can click on “Submit Review” and wait for a response. If all goes well, the pull request will eventually be merged into main
+
+<!-- 5. Deleting a branch -->
+Once changes are merged, in order to keep things organized and managed, it’s imperative to only keep active branches and delete the closed ones.
+
+## Github desktop app | mobile app ##
+https://www.codecademy.com/courses/learn-git/articles/using-the-github-desktop-appplication
+https://www.codecademy.com/courses/learn-git/articles/using-the-github-mobile-appplication
+
